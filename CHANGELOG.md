@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [1.2.0] - 2026-12-05
+
+### Added
+- `ui-implementation` step 6a: one layout check for every screen — no overlap, everything inside its container, no clipped text, aligned rows, equal gaps, and every element in its place against a human-approved layout snapshot (`docs/ux/layout/SCR-NN.json`); run across states × 100/150/200 % scale × longest strings × window sizes.
+- `scripts/check_layout.mjs` (Playwright) for web screens: `--long` pseudo-localisation, `--grid` spacing scale, `--golden` / `--record` layout snapshots.
+- `ux-audit` and `full-test-audit` gates: the layout check covers all screens in batch audits.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
