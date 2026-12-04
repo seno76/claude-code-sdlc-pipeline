@@ -2,7 +2,7 @@
 name: user-stories
 description: "Группирует работу в эпики docs/02-epics/EP-NN.md и для каждого Must/Should-требования пишет истории docs/02-stories/US-NNN.md в формате «Как <роль>, я хочу <действие>, чтобы <ценность>» с INVEST-проверкой и Gherkin-сценариями Given/When/Then. Используй, когда SRS docs/02-requirements.md прошёл requirements-lint; триггеры: «эпик», «пользовательские истории», «user stories», «сценарии приёмки», «Gherkin». Не используй для автотестов (tdd-cycle), требований (requirements-elicitation) и задач T-NNN (task-decomposition)."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   stage: "1"
   agents: "analyst"
 ---
@@ -85,6 +85,7 @@ Given ... When ... Then ...
 
 ## Запрещено
 
+- Сценарий с интерфейсом, где элемент назван описанием («синяя кнопка справа»), а не артикулом каталога `CMP-NN[.вариант][:состояние]` из `docs/ux/components.md`.
 - Роль «пользователь» или «система» в «Как …».
 - «Чтобы» без ценности («чтобы нажать кнопку», «чтобы данные сохранились»).
 - Then без наблюдаемого результата с значением («Then всё работает», «Then данные обработаны»).
@@ -119,6 +120,7 @@ Given ... When ... Then ...
 
 ## Ворота
 
+- В историях с интерфейсом элементы названы артикулами `CMP-NN`; `python3 ${CLAUDE_PLUGIN_ROOT}/skills/design-system/scripts/check_components.py` → exit 0 (все ссылки ведут на существующие компоненты, варианты и состояния).
 - Есть docs/02-epics — `check_epics.py` exit 0: каждая история ровно в одном эпике.
 - Каждый Must-FR и Must-NFR встречается в `requirements` хотя бы одной US (trace_check.py — exit 0 по Must).
 - У каждой US ≥2 сценария, ≥1 негативный; все Then содержат конкретное наблюдение.

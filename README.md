@@ -234,7 +234,7 @@ Skills are loaded on demand by the agent that needs them. Many skills ship a che
 | --- | --- |
 | `ux-research` | personas and jobs-to-be-done with sources |
 | `ux-flows` | screens and transitions as a diagram |
-| `design-system` | ~10 reference variants → human choice → full reference → tokens |
+| `design-system` | ~10 reference variants → human choice → full clickable reference → closed component catalog with `CMP-NN` article numbers, confirmed by the human → design doc → tokens |
 | `ui-implementation` | building UI from the design system and tokens |
 | `ux-audit` | WCAG and heuristic audit of finished screens |
 | `ux-metrics` | measurable UX metric per Must story using Google HEART |

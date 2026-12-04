@@ -2,7 +2,7 @@
 name: task-spec
 description: "Проверяет Definition of Ready задачи tasks/T-NNN.md: валидный frontmatter, все разделы, непустые requirements, «Не входит» и «Файлы», Gherkin-приёмка, связь эпик → история → задача. Используй, когда задача написана или изменена и её переводят в status ready или передают implementer; триггеры: «задача готова?», «DoR», «проверь T-NNN», «перевести в ready». Не используй для нарезки задач (task-decomposition), графа зависимостей (dependency-graph) и ревью кода (code-review)."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   stage: "3"
   agents: "architect, orchestrator"
 ---
@@ -47,6 +47,7 @@ metadata:
 5. Передай оркестратору: он выставляет `status: ready`.
 
 ## Запрещено
+- Задача с UI без списка используемых компонентов `CMP-NN` в разделе контекста или со ссылкой на компонент вне каталога `docs/ux/components.md`.
 - Переводить в `ready` при exit 1 или без запуска.
 - «Не входит: —», «Файлы: internal/» (каталог вместо файла), приёмка без Gherkin.
 - Новая задача без истории: «техническая» задача тоже ставит `story:` той истории, которой служит.
@@ -66,6 +67,7 @@ metadata:
 Не так: `assets/bad-T-NNN.md` — exit 1 (пустые requirements, «Не входит: —», каталог в Файлах, приёмка без Gherkin, estimate 24).
 
 ## Ворота
+- Задача с UI перечисляет компоненты `CMP-NN`; `python3 ${CLAUDE_PLUGIN_ROOT}/skills/design-system/scripts/check_components.py --require-accepted --task tasks/T-NNN.md` → exit 0 — все они приняты человеком.
 - `check_task.py` → exit 0.
 - `validate_artifact.py` → exit 0.
 - Оркестратор выставил `ready` и записал задачу в `docs/pipeline-state.yaml`.
