@@ -146,7 +146,9 @@ for (const [key, s] of signatures) {
 // снимок с полями PAD вокруг элемента: кольцо фокуса и тень рисуются снаружи его границ
 const PAD = 6;
 const shot = async (loc) => {
-  await loc.scrollIntoViewIfNeeded();
+  // в центр окна, а не «лишь бы виден»: иначе край образца у границы окна, поля PAD обрезаются,
+  // и два снимка одного и того же вида получаются разной высоты
+  await loc.evaluate((e) => e.scrollIntoView({ block: "center", inline: "center" }));
   const b = await loc.boundingBox();
   if (!b) return Buffer.alloc(0);
   return page.screenshot({ animations: "disabled", clip: { x: Math.max(0, b.x - PAD), y: Math.max(0, b.y - PAD), width: b.width + 2 * PAD, height: b.height + 2 * PAD } });
