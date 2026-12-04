@@ -1,0 +1,8 @@
+project: landing
+stage: 2
+iteration: 1
+complexity: 2
+waiting_for:
+  kind: human_gate_2
+  question: подтвердить, что делаем сайт на готовом конструкторе, а не пишем свой
+current_tasks: []

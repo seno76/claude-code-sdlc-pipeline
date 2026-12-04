@@ -1,0 +1,5 @@
+req_id,story_id,task_id,test_id,module
+FR-001,US-001,T-001,test_login_ok;test_login_bad_password,auth
+FR-002,US-001,T-002,,auth
+FR-003,US-004,,,reports
+NFR-001,,T-005,k6_api_p95,api

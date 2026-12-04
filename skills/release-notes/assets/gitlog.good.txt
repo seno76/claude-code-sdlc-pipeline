@@ -1,0 +1,8 @@
+a1b2c3d4e5f6feat(auth): вход по email и паролю
+Refs: T-014 FR-001
+b2c3d4e5f6a1fix(invoices): фильтр по статусу сбрасывался
+Refs: T-021 FR-002
+c3d4e5f6a1b2feat(security): ограничение попыток входа
+Refs: T-030 NFR-001
+d4e5f6a1b2c3chore: обновить ci
+

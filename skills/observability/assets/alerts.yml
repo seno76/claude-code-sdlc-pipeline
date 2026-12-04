@@ -1,0 +1,80 @@
+# Правила алертов Prometheus. Каждое правило выводится из NFR-ID (docs/02-requirements.md)
+# и ссылается на раздел runbook (docs/07-ops.md). Алерт без nfr и runbook не допускается.
+# Проверка: promtool check rules alerts.yml
+groups:
+  - name: slo-api
+    rules:
+      # NFR-001: p95 задержки API ≤ 300 мс при 200 RPS
+      - alert: ApiLatencyP95High
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{service="api"}[5m]))) > 0.3
+        for: 10m
+        labels: { severity: page, nfr: NFR-001 }
+        annotations:
+          summary: "p95 задержки API {{ $value | humanizeDuration }} > 300 мс"
+          runbook: "docs/07-ops.md#медленный-api"
+
+      # NFR-002: доля ошибок 5xx ≤ 0,5 %
+      - alert: ApiErrorRateHigh
+        expr: |
+          sum(rate(http_requests_total{service="api",code=~"5.."}[5m]))
+            / sum(rate(http_requests_total{service="api"}[5m])) > 0.005
+        for: 5m
+        labels: { severity: page, nfr: NFR-002 }
+        annotations:
+          summary: "доля 5xx {{ $value | humanizePercentage }}"
+          runbook: "docs/07-ops.md#ошибки-5xx"
+
+      # NFR-003: доступность 99,5 % в месяц — burn-rate (быстрое и медленное окно)
+      - alert: ApiAvailabilityBurnRateFast
+        expr: |
+          (sum(rate(http_requests_total{service="api",code=~"5.."}[1h])) / sum(rate(http_requests_total{service="api"}[1h]))) > (14.4 * 0.005)
+          and
+          (sum(rate(http_requests_total{service="api",code=~"5.."}[5m])) / sum(rate(http_requests_total{service="api"}[5m]))) > (14.4 * 0.005)
+        for: 2m
+        labels: { severity: page, nfr: NFR-003 }
+        annotations:
+          summary: "бюджет ошибок сгорает в 14 раз быстрее нормы"
+          runbook: "docs/07-ops.md#ошибки-5xx"
+
+      - alert: ApiAvailabilityBurnRateSlow
+        expr: |
+          (sum(rate(http_requests_total{service="api",code=~"5.."}[6h])) / sum(rate(http_requests_total{service="api"}[6h]))) > (6 * 0.005)
+          and
+          (sum(rate(http_requests_total{service="api",code=~"5.."}[30m])) / sum(rate(http_requests_total{service="api"}[30m]))) > (6 * 0.005)
+        for: 15m
+        labels: { severity: ticket, nfr: NFR-003 }
+        annotations:
+          summary: "бюджет ошибок сгорает в 6 раз быстрее нормы"
+          runbook: "docs/07-ops.md#ошибки-5xx"
+
+  - name: readiness
+    rules:
+      # NFR-003: сервис не готов принимать трафик (readyz=503) — зависимость недоступна
+      - alert: ApiNotReady
+        expr: probe_success{job="readyz",service="api"} == 0
+        for: 3m
+        labels: { severity: page, nfr: NFR-003 }
+        annotations:
+          summary: "/readyz возвращает не 200 — проверить db/cache"
+          runbook: "docs/07-ops.md#сервис-не-готов"
+
+      - alert: ApiTargetDown
+        expr: up{job="api"} == 0
+        for: 2m
+        labels: { severity: page, nfr: NFR-003 }
+        annotations:
+          summary: "Prometheus не видит api"
+          runbook: "docs/07-ops.md#сервис-не-готов"
+
+  - name: product
+    rules:
+      # Метрика успеха из docs/00-intake.md: нет ни одного бизнес-события за 2 часа в рабочее время
+      - alert: ProductEventStalled
+        expr: increase(product_invoice_paid_total[2h]) == 0 and on() (hour() >= 6 and hour() < 20)
+        for: 0m
+        labels: { severity: ticket, nfr: intake-success-metric }
+        annotations:
+          summary: "бизнес-событие не фиксируется 2 часа"
+          runbook: "docs/07-ops.md#нет-бизнес-событий"

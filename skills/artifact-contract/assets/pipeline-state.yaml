@@ -1,0 +1,10 @@
+# docs/pipeline-state.yaml — единственный источник состояния конвейера. Только поля из схемы.
+stage: "4"
+iteration: 1
+waiting_for: none            # none | human | agent:<name> | ci
+current_tasks: [T-014, T-015]
+started: 2026-10-20T09:00:00Z
+updated: 2026-10-29T12:30:00Z
+# необязательные:
+# collapsed_stages: [0, 1, 2]
+# gate_pending: "2"

@@ -1,0 +1,5 @@
+a1b2c3d4e5f6feat(auth): вход по email и паролю
+Refs: T-014 FR-001
+e5f6a1b2c3d4feat: admin impersonation endpoint
+f6a1b2c3d4e5поправил баг
+

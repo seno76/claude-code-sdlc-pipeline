@@ -1,0 +1,27 @@
+diff --git a/go.mod b/go.mod
+index 1111111..2222222 100644
+--- a/go.mod
++++ b/go.mod
+@@ -3,4 +3,6 @@ module example.com/app
+ go 1.23
+ 
+ require (
++	github.com/jackc/pgx/v5 v5.7.1
++	github.com/redis/go-redis/v9 v9.7.0
+ 	github.com/go-chi/chi/v5 v5.1.0
+diff --git a/package.json b/package.json
+index 1111111..2222222 100644
+--- a/package.json
++++ b/package.json
+@@ -5,6 +5,7 @@
+   "dependencies": {
+     "react": "^18.3.1",
++    "zod": "^3.23.8"
+   }
+ }
+diff --git a/infra/observability/otel-collector.yml b/infra/observability/otel-collector.yml
+new file mode 100644
+--- /dev/null
++++ b/infra/observability/otel-collector.yml
+@@ -0,0 +1 @@
++receivers: {}

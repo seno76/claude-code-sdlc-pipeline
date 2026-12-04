@@ -1,0 +1,27 @@
+# claude-code-sdlc-pipeline
+
+> Claude Code plugin `sdlc-pipeline`: 69 skills, 10 subagents, 6 slash commands and 3 hooks that run a software project from idea to production in 8 stages (intake, requirements, architecture, plan, implementation, review and QA, acceptance, deploy) with automatic stage gates, independent review and 3 human approval gates. MIT license. Stack-neutral. Skill texts are in Russian.
+
+Key rules: an artifact moves to the next stage only after `scripts/validate_artifact.py <stage>` exits 0 and a different agent reviews it; an agent never grades its own work; production deploy, data deletion, publication and payments require human confirmation in the current session.
+
+Install: `/plugin marketplace add seno76/claude-code-sdlc-pipeline`, `/plugin install sdlc-pipeline@claude-code-sdlc-pipeline`, then `/sdlc-pipeline:sdlc-init` in the project. Start: `/sdlc-pipeline:pipeline <product idea>`.
+
+## Docs
+
+- [README (English)](README.md): stages, rules, install, subagents, full skills catalog, standards, FAQ
+- [README (Russian)](README.ru.md): the same in Russian
+- [Project constitution](kit/CLAUDE.md): rules every agent reads at start
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md): skill format and checks
+
+## Components
+
+- [Subagents](agents/): orchestrator, analyst, architect, implementer, runner, reviewer, qa, acceptance, ops, teamlead
+- [Slash commands](commands/): pipeline, status, approve, full-test, teamlead, sdlc-init
+- [Skills](skills/): one folder per skill with SKILL.md, references, templates and checker scripts
+- [Hooks](hooks/hooks.json): pre-commit check via the project's check.sh, frozen-plan guard, telemetry on subagent stop
+- [Project kit](kit/): scripts, 23 artifact templates, starter registers, stack-profile placeholder
+
+## Standards
+
+ISO/IEC/IEEE 29148 (requirements), ISO/IEC 25010:2023 (quality attributes), arc42, C4 model, MADR, STRIDE, OWASP Top 10, WCAG 2.2, Google HEART, Gherkin, MoSCoW, Conventional Commits 1.0, Keep a Changelog, Semantic Versioning, PERT.

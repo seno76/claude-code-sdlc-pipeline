@@ -1,0 +1,10 @@
+{
+  "name": "sdlc-pipeline",
+  "version": "1.0.0",
+  "description": "Full software development lifecycle for Claude Code: 69 skills, 10 subagents, 6 slash commands and hooks that take a project from idea to production in 8 stages with independent review and 3 human approval gates.",
+  "author": { "name": "seno76", "url": "https://github.com/seno76" },
+  "homepage": "https://github.com/seno76/claude-code-sdlc-pipeline",
+  "repository": "https://github.com/seno76/claude-code-sdlc-pipeline",
+  "license": "MIT",
+  "keywords": ["claude-code", "sdlc", "subagents", "agent-skills", "multi-agent", "requirements", "architecture", "tdd", "code-review", "qa", "devops"]
+}

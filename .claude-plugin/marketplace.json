@@ -1,0 +1,12 @@
+{
+  "name": "claude-code-sdlc-pipeline",
+  "description": "Marketplace for the sdlc-pipeline Claude Code plugin",
+  "owner": { "name": "seno76", "url": "https://github.com/seno76" },
+  "plugins": [
+    {
+      "name": "sdlc-pipeline",
+      "source": "./",
+      "description": "Idea-to-production pipeline for Claude Code: requirements, architecture, TDD, independent review, QA, acceptance and deploy with human approval gates."
+    }
+  ]
+}

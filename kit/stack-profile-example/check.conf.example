@@ -1,0 +1,28 @@
+# check.conf — команды шагов scripts/check.sh (bash-синтаксис, читается через `.`).
+# Скопируйте в check.conf и раскомментируйте блок своего стека; генератор профиля пишет этот файл сам.
+# В UNIT_CMD доступна $TEST_FILTER (tNNN_ — тесты задачи в режиме «по задаче», иначе пусто),
+# в TASK_TEST_CMD — $TEST_FILES (файлы тестов задачи через пробел).
+
+# --- пример: Python (ruff + pytest)
+# FORMAT_CMD='ruff format --check .'
+# LINT_CMD='ruff check . && mypy src'
+# UNIT_CMD='pytest -q tests/unit ${TEST_FILTER:+-k "$TEST_FILTER"}'
+# TASK_TEST_CMD='pytest -q $TEST_FILES'
+# FULL_TEST_CMD='pytest -q'
+# EXTRA_FULL_CMD='pytest -q --cov=src --cov-fail-under=80 && pip-audit'
+
+# --- пример: Node.js / TypeScript (prettier + eslint + vitest)
+# FORMAT_CMD='npx prettier --check .'
+# LINT_CMD='npx eslint . && npx tsc --noEmit'
+# UNIT_CMD='npx vitest run ${TEST_FILTER:+-t "$TEST_FILTER"}'
+# TASK_TEST_CMD='npx vitest run $TEST_FILES'
+# FULL_TEST_CMD='npx vitest run'
+# EXTRA_FULL_CMD='npm audit --audit-level=high'
+
+# --- пример: Go
+# FORMAT_CMD='test -z "$(gofmt -l .)"'
+# LINT_CMD='go vet ./...'
+# UNIT_CMD='go test ./... ${TEST_FILTER:+-run "(?i)$TEST_FILTER"}'
+# TASK_TEST_CMD=''
+# FULL_TEST_CMD='go test -race ./...'
+# EXTRA_FULL_CMD='govulncheck ./...'

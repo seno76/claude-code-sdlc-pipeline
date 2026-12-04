@@ -1,0 +1,3 @@
+src/auth/service.py
+tests/test_auth.py
+docs/02-traceability.csv

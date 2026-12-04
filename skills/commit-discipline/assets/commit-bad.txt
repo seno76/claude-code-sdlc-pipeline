@@ -1,0 +1,1 @@
+Added user registration and fixed some tests for the whole project, also refactor.

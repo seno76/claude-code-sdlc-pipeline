@@ -1,0 +1,12 @@
+# Состояние конвейера (пример для status-explainer)
+project: shop-mvp
+stage: 4
+iteration: 1
+complexity: 3
+scope_frozen: true
+waiting_for:
+current_tasks: [T-002]
+pending_crs:
+  - CR-007
+env:
+  staging_url: https://staging.example.test

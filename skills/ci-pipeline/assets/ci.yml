@@ -1,0 +1,137 @@
+# Шаблон CI/CD. Плейсхолдеры {{...}} заменяются по docs/03-architecture.md.
+# Правило: каждый `uses:` закреплён на SHA с комментарием версии. SHA ниже — пример, обновить через dependabot.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Тег образа для повторного деплоя (откат)"
+        required: false
+
+permissions:
+  contents: write        # для тега релиза
+  packages: write
+  id-token: write
+
+env:
+  REGISTRY: {{registry}}            # например cr.yandex/<registry-id>
+  IMAGE: {{registry}}/{{project}}-api
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: {{lint_command}}        # golangci-lint run ./... | ruff check . | npm run lint
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: {{test_command}}        # go test -race -cover ./... | pytest --cov | npm test -- --coverage
+      - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        if: always()
+        with: { name: test-report, path: {{test_report_path}} }
+
+  security:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { fetch-depth: 0 }
+      - name: secrets scan
+        uses: gitleaks/gitleaks-action@83373cf2f8c4db6e24b41c1a9b086bb9619e9cd3 # v2.3.7
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: dependencies audit
+        run: {{deps_audit_command}}  # govulncheck ./... | pip-audit | npm audit --audit-level=high
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [test, security]
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - id: meta
+        run: echo "tag=${{ github.event.inputs.image_tag || github.sha }}" >> "$GITHUB_OUTPUT"
+      - name: registry login
+        run: echo "${{ secrets.REGISTRY_TOKEN }}" | docker login ${{ env.REGISTRY }} -u {{registry_user}} --password-stdin
+      - name: build & push
+        if: github.event.inputs.image_tag == ''
+        run: |
+          docker build -t "$IMAGE:${{ steps.meta.outputs.tag }}" .
+          docker push "$IMAGE:${{ steps.meta.outputs.tag }}"
+      - name: image scan
+        run: |
+          docker run --rm aquasec/trivy:0.56.2 image --severity HIGH,CRITICAL --exit-code 1 \
+            "$IMAGE:${{ steps.meta.outputs.tag }}"
+
+  deploy-staging:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_URL }}
+    concurrency: { group: deploy-staging, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: deploy
+        env:
+          IMAGE_TAG: ${{ needs.build.outputs.tag }}
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+        run: |
+          # команда из infra/README.md; auto-approve допустим только для staging
+          {{deploy_staging_command}}
+
+  smoke:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: health
+        run: |
+          curl -fsS "${{ vars.STAGING_URL }}/healthz"
+          curl -fsS "${{ vars.STAGING_URL }}/readyz"
+      - name: smoke tests
+        env: { BASE_URL: "${{ vars.STAGING_URL }}" }
+        run: {{smoke_command}}       # pytest tests/system -m smoke | npx playwright test --grep @smoke
+      - uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        if: always()
+        with: { name: smoke-artifacts, path: tests/system/artifacts }
+
+  deploy-prod:
+    runs-on: ubuntu-latest
+    needs: [build, smoke]
+    if: github.ref == 'refs/heads/main'
+    # Третьи человеческие ворота конвейера: environment `production` настроен с Required reviewers.
+    # Джоба не стартует, пока человек не нажмёт Approve в GitHub.
+    environment:
+      name: production
+      url: ${{ vars.PROD_URL }}
+    concurrency: { group: deploy-prod, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: deploy (стратегия из release-strategy ADR)
+        env:
+          IMAGE_TAG: ${{ needs.build.outputs.tag }}
+          SSH_KEY: ${{ secrets.PROD_SSH_KEY }}
+        run: |
+          {{deploy_prod_command}}    # без -auto-approve для terraform; blue-green переключение из runbook
+      - name: post-deploy health
+        run: |
+          curl -fsS "${{ vars.PROD_URL }}/healthz"
+          curl -fsS "${{ vars.PROD_URL }}/readyz"
+      - name: tag release
+        if: github.event.inputs.image_tag == ''
+        run: |
+          VERSION=$(grep -m1 -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | tr -d '#[] ')
+          git tag "v$VERSION" && git push origin "v$VERSION"

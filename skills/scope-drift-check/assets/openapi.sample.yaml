@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: Пример для drift_check.py
+  version: 1.0.0
+paths:
+  /api/v1/auth/login:
+    post:
+      operationId: authLogin
+      summary: Вход
+      responses:
+        "200": { description: OK }
+  /api/v1/invoices/{id}:
+    get:
+      operationId: getInvoice
+      responses:
+        "200": { description: OK }
+    delete:
+      operationId: deleteInvoice
+      responses:
+        "204": { description: Deleted }
+  /healthz:
+    get:
+      operationId: healthz
+      responses:
+        "200": { description: OK }
+components: {}

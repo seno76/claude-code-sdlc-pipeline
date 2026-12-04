@@ -1,0 +1,7 @@
+/* Сгенерировано из design/tokens.json — единственное место с литералами */
+:root {
+  --space-2: 8px; --space-4: 16px; --space-6: 24px;
+  --radius-md: 8px;
+  --color-fg-default: #111827; --color-bg-default: #FFFFFF;
+  --breakpoint-md: 1024px;
+}

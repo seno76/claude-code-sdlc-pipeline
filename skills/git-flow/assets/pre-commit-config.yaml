@@ -1,0 +1,48 @@
+# .pre-commit-config.yaml — установить: pre-commit install --hook-type pre-commit --hook-type commit-msg
+# Хуки стека (go/python/node) включаются по docs/03-architecture.md; остальные обязательны всегда.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: detect-private-key
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: forbid-secret-files
+        name: forbid .env / tfstate
+        entry: bash -c 'for f in "$@"; do case "$f" in *.tfstate*|*.env|infra/**/.env) echo "запрещён в git: $f"; exit 1;; esac; done' --
+        language: system
+        files: .
+      - id: commit-msg-format
+        name: Conventional Commits + Refs
+        entry: scripts/hooks/commit-msg.sh  # ставит install.sh / sdlc-init
+        language: script
+        stages: [commit-msg]
+      # --- стек: оставить нужное ---
+      - id: go-fmt
+        name: gofmt / golangci-lint
+        entry: bash -c 'gofmt -l . | grep . && exit 1; golangci-lint run ./...'
+        language: system
+        files: \.go$
+        pass_filenames: false
+      - id: python-lint
+        name: ruff
+        entry: bash -c 'ruff format --check . && ruff check .'
+        language: system
+        files: \.py$
+        pass_filenames: false
+      - id: node-lint
+        name: eslint / prettier
+        entry: bash -c 'npx prettier --check . && npx eslint .'
+        language: system
+        files: \.(ts|tsx|js|jsx)$
+        pass_filenames: false

@@ -1,0 +1,15 @@
+{"ts":"2026-10-20T09:00:00Z","event":"stage.start","stage":"0","iteration":1}
+{"ts":"2026-10-20T10:12:00Z","event":"gate.request","stage":"0","iteration":1,"gate":"0"}
+{"ts":"2026-10-20T10:12:00Z","event":"human.wait.start","stage":"0","iteration":1,"reason":"gate 0"}
+{"ts":"2026-10-20T11:30:00Z","event":"human.wait.end","stage":"0","iteration":1,"reason":"gate 0"}
+{"ts":"2026-10-20T11:30:00Z","event":"gate.answer","stage":"0","iteration":1,"gate":"0","answer":"approve"}
+{"ts":"2026-10-20T11:31:00Z","event":"stage.end","stage":"0","iteration":1,"tokens_in":120000,"tokens_out":18000}
+{"ts":"2026-10-20T11:31:00Z","event":"stage.start","stage":"4","iteration":1}
+{"ts":"2026-10-20T11:40:00Z","event":"task.start","stage":"4","iteration":1,"task":"T-001","estimate_h":2}
+{"ts":"2026-10-20T13:00:00Z","event":"review.round","stage":"4","iteration":1,"task":"T-001","round":1,"verdict":"changes_requested"}
+{"ts":"2026-10-20T13:00:00Z","event":"review.changes_requested","stage":"4","iteration":1,"task":"T-001","category":"style"}
+{"ts":"2026-10-20T13:00:00Z","event":"review.changes_requested","stage":"4","iteration":1,"task":"T-001","category":"style"}
+{"ts":"2026-10-20T14:00:00Z","event":"review.round","stage":"4","iteration":1,"task":"T-001","round":2,"verdict":"approve"}
+{"ts":"2026-10-20T14:05:00Z","event":"task.end","stage":"4","iteration":1,"task":"T-001","status":"done"}
+{"ts":"2026-10-20T14:10:00Z","event":"cr.created","stage":"4","iteration":1,"cr":"CR-001","source_stage":"4"}
+{"ts":"2026-10-20T15:00:00Z","event":"stage.end","stage":"4","iteration":1,"tokens_in":900000,"tokens_out":140000}
