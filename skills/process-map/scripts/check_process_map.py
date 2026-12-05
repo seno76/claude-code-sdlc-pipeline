@@ -9,8 +9,8 @@ import re
 import sys
 from collections import defaultdict, deque
 
-# Длина подписей: задача 150 px шириной, 13 px шрифт — больше ~22 символов вылезает за рамку.
-MAX_TITLE = 22
+# Длина подписей: задача 164 px шириной, 13.5 px полужирный — больше ~20 символов вылезает за рамку.
+MAX_TITLE = 20
 MAX_SUB = 24
 # Больше 12 шагов на одной схеме не читаются с одного экрана — дели на подпроцессы.
 MAX_TASKS = 12
@@ -158,7 +158,7 @@ def check(p):
             err.append(f"файл {fid}: строка fields — [поле, тип, пример, что значит]")
     cols = sorted((f["col"], i) for i, f in files.items() if isinstance(f.get("col"), (int, float)))
     for (c1, a), (c2, b) in zip(cols, cols[1:]):
-        # Подпись файла ~100 px, шаг колонки 190 px: ближе 0.5 колонки подписи слипаются.
+        # Подпись файла ~100 px, шаг колонки 200 px: ближе 0.5 колонки подписи слипаются.
         if c2 - c1 < 0.5:
             err.append(f"файлы {a} и {b} ближе 0.5 колонки — подписи наложатся")
     return err, warn

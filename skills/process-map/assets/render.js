@@ -7,7 +7,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const $ = id => document.getElementById(id);
 
 // Размеры сетки: шаг колонки больше ширины задачи на 40 px — место под изломы стрелок.
-const LW = 40, PADX = 30, COLW = 190, TW = 150, TH = 64, R = 18, GD = 27, FILEH = 200, PADR = 40;
+const LW = 40, PADX = 30, COLW = 200, TW = 164, TH = 64, R = 18, GD = 27, FILEH = 200, PADR = 40;
 const lanes = P.lanes.map(l => ({...l, h: l.h || 160}));
 let y = 0; for (const l of lanes) { l.top = y; y += l.h; }
 const filesTop = y, H = y + FILEH;
@@ -28,7 +28,7 @@ const hasCore = P.nodes.some(n => n.core);
 // Связи с данными берутся из входов и выходов узлов: {file:"id"} → пунктир файл ↔ шаг.
 const assoc = {};
 for (const n of P.nodes) for (const [k, dir] of [['in', 'in'], ['out', 'out']])
-  for (const it of n[k] || []) if (it.file) {
+  for (const it of n[k] || []) if (it.file && it.line !== false) {
     const key = it.file + '|' + n.id;
     assoc[key] = assoc[key] && assoc[key] !== dir ? 'both' : dir;
   }
@@ -41,7 +41,7 @@ function edge(fl) {
   }
   if (Math.abs(a.cy - b.cy) < 1) return {d: `M${a.Rt},${a.cy}H${b.L - 2}`, lx: a.Rt + 6, ly: a.cy - 8};
   const mx = a.Rt + Math.min(20, (b.L - a.Rt) / 2);
-  return {d: `M${a.Rt},${a.cy}H${mx}V${b.cy}H${b.L - 2}`, lx: mx + 6, ly: (a.cy + b.cy) / 2};
+  return {d: `M${a.Rt},${a.cy}H${mx}V${b.cy}H${b.L - 2}`, lx: mx - 6, ly: b.cy - 8, end: true};
 }
 
 function svg() {
@@ -71,7 +71,7 @@ function svg() {
   for (const fl of P.flows) {
     const e = edge(fl);
     s.push(`<path d="${e.d}"${e.back ? ' stroke-dasharray="7 5"' : ''}/>`);
-    if (fl.label) labels.push(`<text x="${e.lx}" y="${e.ly}"${e.back ? ' text-anchor="middle"' : ''}>${esc(fl.label)}</text>`);
+    if (fl.label) labels.push(`<text x="${e.lx}" y="${e.ly}"${e.back ? ' text-anchor="middle"' : e.end ? ' text-anchor="end"' : ''}>${esc(fl.label)}</text>`);
   }
   s.push(`</g><g class="fl-t">${labels.join('')}</g>`);
   // узлы
