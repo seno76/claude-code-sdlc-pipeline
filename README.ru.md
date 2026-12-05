@@ -2,12 +2,12 @@
 
 [English](README.md) | **Русский**
 
-`sdlc-pipeline` — плагин для Claude Code: 69 скиллов, 10 субагентов, 6 слэш-команд и 3 хука. Он проводит проект через 8 этапов — intake, требования, архитектура, план, реализация, ревью и QA, приёмка, деплой — с автоматической проверкой после каждого этапа, независимым рецензированием каждого артефакта и тремя воротами, на которых решает человек.
+`sdlc-pipeline` — плагин для Claude Code: 70 скиллов, 10 субагентов, 6 слэш-команд и 3 хука. Он проводит проект через 8 этапов — intake, требования, архитектура, план, реализация, ревью и QA, приёмка, деплой — с автоматической проверкой после каждого этапа, независимым рецензированием каждого артефакта и тремя воротами, на которых решает человек.
 
 - Лицензия: MIT
 - Нужно: Claude Code, Python ≥ 3.10 (только стандартная библиотека), git, bash (на Windows — Git Bash)
 - Стек: любой. Язык, линтеры и команды тестов проекта лежат в генерируемом профиле стека, а не в скиллах.
-- Скиллы оформлены по [спецификации Agent Skills](https://agentskills.io/specification) и [рекомендациям Anthropic по написанию скиллов](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices); у всех 69 один шаблон ([docs/skill-style.md](docs/skill-style.md)), проверка — `kit/scripts/check_skills.py`.
+- Скиллы оформлены по [спецификации Agent Skills](https://agentskills.io/specification) и [рекомендациям Anthropic по написанию скиллов](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices); у всех 70 один шаблон ([docs/skill-style.md](docs/skill-style.md)), проверка — `kit/scripts/check_skills.py`.
 - Тексты скиллов — на русском.
 - Происхождение: вынесен из конвейера, который прошёл этапы 0–5 на реальном десктоп-приложении: 2 итерации, 161 закрытая задача, 2 200+ коммитов.
 
@@ -217,6 +217,7 @@ claude --plugin-dir ./claude-code-sdlc-pipeline
 | --- | --- |
 | `ux-research` | персоны и jobs-to-be-done с источниками |
 | `ux-flows` | экраны и переходы диаграммой |
+| `process-map` | интерактивная BPMN-схема процесса от начала до результата: дорожки, нумерованные шаги, развилки, полоса данных, вход и выход каждого шага с реальными примерами |
 | `design-system` | ~10 вариантов-референсов → выбор человека → полный кликабельный референс → закрытый каталог компонентов с артикулами `CMP-NN`, подтверждённый человеком → дизайн-документ → токены |
 | `ui-implementation` | вёрстка по дизайн-системе и токенам |
 | `ux-audit` | аудит готовых экранов по WCAG и эвристикам |
@@ -257,7 +258,7 @@ claude --plugin-dir ./claude-code-sdlc-pipeline
 
 ```text
 .claude-plugin/      plugin.json, marketplace.json
-skills/              69 скиллов (SKILL.md + references/, assets/, scripts/)
+skills/              70 скиллов (SKILL.md + references/, assets/, scripts/)
 agents/              10 субагентов
 commands/            6 слэш-команд
 hooks/               hooks.json + проверка перед коммитом, защита замороженного плана, телеметрия

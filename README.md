@@ -2,12 +2,12 @@
 
 **English** | [Русский](README.ru.md)
 
-`sdlc-pipeline` is a Claude Code plugin with 69 skills, 10 subagents, 6 slash commands and 3 hooks. It runs a software project through 8 stages — intake, requirements, architecture, planning, implementation, review and QA, acceptance, deploy — with an automatic gate after every stage, independent review of every artifact and 3 human approval gates.
+`sdlc-pipeline` is a Claude Code plugin with 70 skills, 10 subagents, 6 slash commands and 3 hooks. It runs a software project through 8 stages — intake, requirements, architecture, planning, implementation, review and QA, acceptance, deploy — with an automatic gate after every stage, independent review of every artifact and 3 human approval gates.
 
 - License: MIT
 - Requires: Claude Code, Python ≥ 3.10 (standard library only), git, bash (Git Bash on Windows)
 - Stack: any. The project's language, linters and test commands live in a generated stack profile, not in the skills.
-- Skills follow the [Agent Skills specification](https://agentskills.io/specification) and Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices); one body template for all 69 skills ([docs/skill-style.md](docs/skill-style.md)), checked by `kit/scripts/check_skills.py`.
+- Skills follow the [Agent Skills specification](https://agentskills.io/specification) and Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices); one body template for all 70 skills ([docs/skill-style.md](docs/skill-style.md)), checked by `kit/scripts/check_skills.py`.
 - Skill texts are written in Russian. Claude reads them in any language; README and manifests are in English.
 - Origin: extracted from a pipeline that ran stages 0–5 on a real desktop application: 2 iterations, 161 completed tasks, 2,200+ commits.
 
@@ -234,6 +234,7 @@ Skills are loaded on demand by the agent that needs them. Many skills ship a che
 | --- | --- |
 | `ux-research` | personas and jobs-to-be-done with sources |
 | `ux-flows` | screens and transitions as a diagram |
+| `process-map` | interactive BPMN map of a process from trigger to result: swimlanes, numbered steps, gateways, data lane, input/output with real examples per step |
 | `design-system` | ~10 reference variants → human choice → full clickable reference → closed component catalog with `CMP-NN` article numbers, confirmed by the human → design doc → tokens |
 | `ui-implementation` | building UI from the design system and tokens |
 | `ux-audit` | WCAG and heuristic audit of finished screens |
@@ -274,7 +275,7 @@ Skills are loaded on demand by the agent that needs them. Many skills ship a che
 
 ```text
 .claude-plugin/      plugin.json, marketplace.json
-skills/              69 skills (SKILL.md + references/, assets/, scripts/)
+skills/              70 skills (SKILL.md + references/, assets/, scripts/)
 agents/              10 subagents
 commands/            6 slash commands
 hooks/               hooks.json + pre-commit check, frozen-plan guard, telemetry

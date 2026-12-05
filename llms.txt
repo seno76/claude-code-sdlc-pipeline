@@ -1,6 +1,6 @@
 # claude-code-sdlc-pipeline
 
-> Claude Code plugin `sdlc-pipeline`: 69 skills, 10 subagents, 6 slash commands and 3 hooks that run a software project from idea to production in 8 stages (intake, requirements, architecture, plan, implementation, review and QA, acceptance, deploy) with automatic stage gates, independent review and 3 human approval gates. MIT license. Stack-neutral. Skill texts are in Russian.
+> Claude Code plugin `sdlc-pipeline`: 70 skills, 10 subagents, 6 slash commands and 3 hooks that run a software project from idea to production in 8 stages (intake, requirements, architecture, plan, implementation, review and QA, acceptance, deploy) with automatic stage gates, independent review and 3 human approval gates. MIT license. Stack-neutral. Skill texts are in Russian.
 
 Key rules: an artifact moves to the next stage only after `scripts/validate_artifact.py <stage>` exits 0 and a different agent reviews it; an agent never grades its own work; production deploy, data deletion, publication and payments require human confirmation in the current session.
 

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [1.3.0] - 2026-12-05
+
+### Added
+- `process-map`: interactive BPMN process map built from data — swimlanes per actor, start/end events, numbered tasks, gateways with labelled branches and dashed loop-backs, a data lane with formats and missing-access marks, core vs supporting steps; clicking a step or file opens its input/output with real examples or the file template. Template `assets/index.html` + `render.js`, data `process-data.js`, check `scripts/check_process_map.py` (reachability, dead ends, labels, examples, layout collisions).
+
 ## [1.2.0] - 2026-12-05
 
 ### Added
