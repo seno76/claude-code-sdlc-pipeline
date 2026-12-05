@@ -80,6 +80,26 @@ def check(p):
             if it.get("file") and it["file"] not in files:
                 err.append(f"узел {nid}: файла «{it['file']}» нет в files")
     tasks = [n for n in nodes.values() if n.get("type") == "task"]
+    # Дорожка — исполнитель: меньше двух — нечего показывать, больше пяти — схема не читается с экрана.
+    if not 2 <= len(lanes) <= 5:
+        err.append(f"дорожек {len(lanes)}: нужно 2–5")
+    for lane in lanes - {n.get("lane") for n in nodes.values()}:
+        err.append(f"дорожка {lane}: пустая")
+    if tasks and not any(n.get("core") for n in tasks):
+        err.append("нет основного шага (core: true)")
+    numbered = []
+    for n in tasks:
+        m = re.match(r"(\d+)\s", n.get("title", ""))
+        if not m:
+            err.append(f"узел {n.get('id')}: title начинается с номера шага «N Глагол…»")
+        else:
+            numbered.append((int(m.group(1)), n.get("col", 0), n.get("id")))
+    numbered.sort()
+    for (n1, c1, a), (n2, c2, b) in zip(numbered, numbered[1:]):
+        if n1 == n2:
+            err.append(f"шаги {a} и {b}: одинаковый номер {n1}")
+        if isinstance(c1, (int, float)) and isinstance(c2, (int, float)) and c2 < c1:
+            err.append(f"шаг {n2} ({b}) левее шага {n1} ({a}): номер растёт слева направо")
     if len(tasks) > MAX_TASKS:
         err.append(f"{len(tasks)} шагов > {MAX_TASKS}: раздели на подпроцессы")
     starts = [i for i, n in nodes.items() if n.get("type") == "start"]
@@ -106,6 +126,18 @@ def check(p):
                 err.append(f"стрелка {a}→{b} пройдёт сквозь {between}: сдвинь узлы или дорожку")
         if not f.get("back") and nb["col"] <= na["col"]:
             warn.append(f"стрелка {a}→{b} идёт влево — пометь back: true, если это возврат")
+    cols = [n["col"] for n in nodes.values() if isinstance(n.get("col"), (int, float))]
+    if len(starts) == 1 and cols and nodes[starts[0]].get("col") != min(cols):
+        err.append("начало должно стоять в самой левой колонке")
+    for i, n in nodes.items():
+        if n.get("type") == "end":
+            for f in inc[i]:
+                if not f.get("back") and nodes[f["from"]]["col"] >= n["col"]:
+                    err.append(f"результат {i} должен стоять правее {f['from']}")
+        if n.get("type") == "gateway":
+            for f in out[i]:
+                if not f.get("back") and nodes[f["to"]]["col"] <= n["col"]:
+                    err.append(f"развилка {i}: ветка «{f.get('label')}» должна идти вправо или быть back: true")
     for i, n in nodes.items():
         t = n.get("type")
         if t != "end" and not out[i]:
@@ -165,6 +197,9 @@ def check(p):
 
 
 def main():
+    # Консоль Windows по умолчанию не UTF-8 — без этого сообщения превращаются в «???».
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     err, warn = check(load(sys.argv[1]))

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [1.3.1] - 2026-12-05
+
+### Changed
+- `process-map` is project-neutral: inputs are code, project docs if any, and real run data. New `references/layout-rules.md` fixes how every map is built — page skeleton, lane order (person → interface → internal executors → external system → data), time-ordered grid, step numbering, gateways, outcomes, data lane. `check_process_map.py` enforces the rules: start in the leftmost column, step numbers grow left to right, outcomes right of their steps, gateway branches go right or are loop-backs, 2–5 non-empty lanes, at least one core step.
+
 ## [1.3.0] - 2026-12-05
 
 ### Added
